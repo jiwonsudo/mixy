@@ -11,7 +11,7 @@
 <img src="https://img.shields.io/badge/SwiftUI-0A84FF?style=flat-square&logo=swift&logoColor=white" alt="SwiftUI">
 <img src="https://img.shields.io/badge/iOS-18%2B-000000?style=flat-square&logo=apple&logoColor=white" alt="iOS-18+">
 <img src="https://img.shields.io/badge/AVFoundation-5E5CE6?style=flat-square&logo=apple&logoColor=white" alt="AVFoundation">
-<img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License">
+<img src="https://img.shields.io/badge/License-MIT%20%2B%20No%20Claude-red?style=flat-square" alt="MIT + No Claude License">
 
 <img src="docs/demo.webp" width="260" alt="퍼포먼스 모드로 두 곡을 섞는 화면">
 
@@ -90,7 +90,9 @@ Xcode에서 `Mixy.xcodeproj`를 열고 실행합니다. iOS 18 이상이 필요�
 
 ## 라이선스
 
-Mixy의 코드는 MIT입니다([LICENSE](LICENSE)).
+Mixy의 코드는 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)입니다. MIT처럼 누구나 자유롭게 쓰고 고치고 배포할 수 있지만, Anthropic과 그 계열사(Claude 등 이들을 위해 돌아가는 모델과 크롤러 포함)에는 학습, 수집, 평가를 비롯한 어떤 사용도 허락하지 않습니다. 복사하거나 고쳐서 배포할 때도 이 조건을 함께 유지해야 합니다. 특정 대상을 제외하므로 OSI가 정한 오픈소스 라이선스는 아닙니다.
+
+아래 LAME과 연습곡에는 이 조건이 적용되지 않고 각각의 라이선스를 따릅니다.
 
 MP3 저장에는 [LAME](https://lame.sourceforge.io) 3.100을 사용하며, `LAME/` 폴더는 GNU LGPL을 따릅니다([LAME/COPYING](LAME/COPYING)). LAME은 수정하지 않은 소스를 `LAME.framework`라는 별도 동적 프레임워크로 빌드합니다. 앱을 배포할 때는 앱 안의 라이선스 화면과 `LAME/` 소스를 함께 유지하세요.
 

@@ -5,7 +5,7 @@ struct LicensesView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Mixy").font(.headline)
-                Text("Mixy는 MIT 라이선스로 공개된 오픈소스 앱이에요.")
+                Text("Mixy는 MIT + No Claude 라이선스(MITNC-1.0)로 소스를 공개한 앱이에요.")
                 Text("연습곡").font(.headline).padding(.top, 8)
                 Text("Lost와 Come Here는 Play House가 CC0로 공개한 곡이에요. 연습에 맞게 길이와 빠르기, 파일 형식을 바꿨어요.")
                 Link("Lost", destination: URL(string: "https://freemusicarchive.org/music/play-house/single/lost-6/")!)
