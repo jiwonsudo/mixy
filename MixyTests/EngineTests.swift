@@ -41,6 +41,12 @@ enum Synth {
         let w = try StemWriter(url: url)
         try w.write(count: x.count) { (x[$0] * gain, x[$0] * gain) }
         try w.close()
+        return try mapped(url)
+    }
+
+    /// The mapping outlives the file, so nothing is left behind, not even by a test that fails.
+    static func mapped(_ url: URL) throws -> StemFile {
+        defer { try? FileManager.default.removeItem(at: url) }
         return try StemFile(url: url)
     }
 
@@ -48,7 +54,7 @@ enum Synth {
     static func split(_ mix: StemFile) throws -> [StemFile] {
         let urls = (0..<3).map { _ in FileManager.default.temporaryDirectory.appending(path: UUID().uuidString) }
         try BackingSplitter.split(mix, instruments: urls[0], bass: urls[1], drums: urls[2]) { _ in }
-        return try [stem([Float](repeating: 0, count: mix.frames))] + urls.map(StemFile.init(url:))
+        return try [stem([Float](repeating: 0, count: mix.frames))] + urls.map(mapped)
     }
 
     static func ready(bpm: Double, offset: Double, voice: Bool, seconds: Double = 40) throws -> Song {
@@ -69,6 +75,7 @@ struct StraightenerTests {
             return k + 1 < steady.count ? steady[k] * (1 - f) + steady[k + 1] * f : 0
         }
         let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: url) }
         #expect(try BeatStraightener.straighten(Synth.stem(drifting), to: url))
         // Every kick (beats 0, 2, 4 ...) starts where an even 127 BPM puts it.
         let out = try StemFile(url: url), beat = 60 / 127.0
@@ -83,6 +90,7 @@ struct StraightenerTests {
 
     @Test(arguments: [92.0, 118.37, 128, 160]) func leavesASteadySongAlone(bpm: Double) throws {
         let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: url) }
         #expect(try !BeatStraightener.straighten(Synth.stem(Synth.song(bpm: bpm, tonic: 2)), to: url))
     }
 
@@ -549,6 +557,7 @@ struct DeckTests {
 struct CourseTests {
     @Test func takesKeepWhatWasPlayed() throws {
         let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString + ".mp3")
+        defer { try? FileManager.default.removeItem(at: url) }
         let buffer = AVAudioPCMBuffer(pcmFormat: mixFormat, frameCapacity: 4410)!
         buffer.frameLength = 4410
         for c in 0..<2 { for i in 0..<4410 { buffer.floatChannelData![c][i] = Float(sin(2 * .pi * 440 * Double(i) / 44_100)) * 0.3 } }
